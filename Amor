@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¿Quieres ser mi San Valentín?</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #fce4ec; /* Rosa muy pálido como el video */
+            font-family: 'Inter', sans-serif;
+            overflow: hidden;
+        }
+
+        #contenedor {
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            color: #333;
+            margin-bottom: 30px;
+        }
+
+        .gif-container img {
+            width: 200px;
+            margin-bottom: 20px;
+        }
+
+        .botones {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.2s ease;
+        }
+
+        #si {
+            background-color: #4CAF50; /* Verde como en los ejemplos clásicos */
+            color: white;
+        }
+
+        #no {
+            background-color: #f44336; /* Rojo */
+            color: white;
+            position: relative;
+        }
+
+        #mensaje-final {
+            display: none;
+            text-align: center;
+        }
+
+        #mensaje-final h2 {
+            font-size: 3rem;
+            color: #e91e63;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="contenedor">
+        <div class="gif-container">
+            <img id="img-cambiante" src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHpueW92Z3R4bmV4bmV4bmV4bmV4bmV4bmV4bmV4bmV4bmV4bmV4JnBvcz1jJmtxPWF2ZSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/c76IJLufpNwSULPk77/giphy.gif" alt="osito">
+        </div>
+        <h1 id="titulo">¿Quieres ser mi San Valentín? ❤️</h1>
+        <div class="botones" id="bloque-botones">
+            <button id="si">Sí</button>
+            <button id="no">No</button>
+        </div>
+    </div>
+
+    <div id="mensaje-final">
+        <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHpueW92Z3R4bmV4bmV4bmV4bmV4bmV4bmV4bmV4bmV4bmV4bmV4JnBvcz1jJmtxPWF2ZSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/MDJ9f96pA28y8V2D65/giphy.gif" alt="gatitos">
+        <h2>¡SABÍA QUE SÍ! 😍</h2>
+    </div>
+
+    <script>
+        const btnSi = document.getElementById('si');
+        const btnNo = document.getElementById('no');
+        const contenedor = document.getElementById('contenedor');
+        const mensajeFinal = document.getElementById('mensaje-final');
+        const titulo = document.getElementById('titulo');
+
+        let escala = 1;
+
+        // Función para mover el botón No
+        function huir() {
+            const x = Math.random() * (window.innerWidth - btnNo.offsetWidth);
+            const y = Math.random() * (window.innerHeight - btnNo.offsetHeight);
+            
+            btnNo.style.position = "absolute";
+            btnNo.style.left = x + "px";
+            btnNo.style.top = y + "px";
+
+            // Hacer que el botón SÍ crezca cada vez que ella intenta tocar el NO
+            escala += 0.5;
+            btnSi.style.transform = `scale(${escala})`;
+        }
+
+        // Eventos para tablet (Touch) y PC (Mouse)
+        btnNo.addEventListener('mouseover', huir);
+        btnNo.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            huir();
+        });
+
+        // Evento para el botón SÍ
+        btnSi.addEventListener('click', () => {
+            contenedor.style.display = 'none';
+            mensajeFinal.style.display = 'block';
+            document.body.style.backgroundColor = '#fce4ec';
+        });
+    </script>
+</body>
+</html>
